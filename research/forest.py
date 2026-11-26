@@ -8,7 +8,7 @@ import numpy as np
 import pandas as pd
 from sklearn.ensemble import RandomForestClassifier
 from sklearn.metrics import average_precision_score, roc_auc_score
-from skimage.feature import hog
+from pneumoai_core.features import extract_hog
 
 
 def run(cohort, output):
@@ -17,11 +17,8 @@ def run(cohort, output):
     for part in ("train", "validation"):
         frame = pd.read_csv(cohort / f"{part}.csv")
         frames[part] = frame
-        features[part] = np.stack([
-            hog(np.load(cohort / "images" / f"{key}.npy")[..., 0] / 255.,
-                orientations=9, pixels_per_cell=(16, 16), cells_per_block=(2, 2))
-            for key in frame.key
-        ])
+        features[part] = extract_hog(np.stack([
+            np.load(cohort / "images" / f"{key}.npy") for key in frame.key]))
     results = []
     best = -1
     for depth in (8, None):
