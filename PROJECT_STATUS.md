@@ -1,9 +1,12 @@
-﻿# Project status
+# Project status — 2026-11-26
 
-2026-11-26 — Phase 1 design baseline. Workspace inspection found no existing project files. Local tools reported Git 2.47.1.windows.1, Python 3.10.10 and Node v26.13.0. These observations are not dependency locks.
+| Phase | Evidence |
+|---|---|
+|1 — Requirements|Design and release gates verified. VGG16 is the transfer model requested by the owner. HOG/Random Forest and scratch CNN remain comparators.|
+|2 — Environment and GitHub|Public repository at https://github.com/tarung-15/PneumoAI. Windows Python 3.11 and Linux Docker synthetic VGG16 train/gradient/reload tests passed. TensorFlow 2.21.0, Keras 3.15.1, Django 5.2.19, DRF 3.18.3. Separate transitive locks. React 19.3.1, Bootstrap 5.3.9, Vite 7.3.8 installed.|
+|3 — Fundamentals|Executed hand-derived convolution and backpropagation. Scalar example gradient −2.5 and BCE 0.693147 → 0.251929.|
+|4 — Dataset and EDA|Verified archive checksum, source counts, decode outcomes, repeated roots, exact duplicates, review candidates, dimensions and acquisition shortcuts. Wrote local figures. See docs/dataset-audit.md.|
+|5 — Preprocessing and splits|Real development samples from both classes transformed successfully. Seeded augmentation checked on synthetic data. Three pytest tests passed. Synthetic patient linkage produced group-disjoint manifests. Real split blocked pending verified, de-identified patient linkage or an approved alternative cohort.|
+|6–20|Pending. No pneumonia-trained weights, clinical performance, validated operating threshold or live application.|
 
-Completed design work: scoped target and input policy, five APIs, eight views, 20 milestones, experiment protocol, dataset source/licence investigation, risk register, cost envelope and acceptance criteria.
-
-Pending: Phase 2 environment and GitHub, archive and linkage audit, all training and implementation milestones. Open issues include conflicting image totals, patient identity coverage, external label compatibility, free backend memory and cold-start feasibility. No archive-derived statistics, measured model performance or public deployment. Paid resources require a separate budget decision.
-
-Phase 2 in progress. Initialized local Git and created https://github.com/tarung-15/PneumoAI. VGG16 replaces EfficientNetB0 at the owner's request. React 19.3.1, Bootstrap 5.3.9 and Vite 7.3.8 installed. Python and Docker verification in progress.
+Colab audit notebook added. Its underlying audit ran on Windows; the notebook has not been executed in hosted Colab. Linux smoke testing used a dependency-resolved image; the Dockerfile now pins its base and frozen environment for subsequent builds. No public samples have been approved.

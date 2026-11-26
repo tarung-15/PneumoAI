@@ -15,3 +15,7 @@ The mirror describes 5,863 images. Published analyses report 5,856 (4,273 pneumo
 5. Investigate VinDr-PCXR as an independent pediatric cohort. Check permitted access, label definitions, view, ages, patient identifiers, negatives and ambiguity. Freeze mapping before scoring. Air-space opacity alone is insufficient as a pneumonia diagnosis, and absence of an annotation need not establish a normal radiograph. Document unusable records or incompatible outcomes. Published external performance drops motivate separate reporting. [VinDr-PCXR](https://physionet.org/content/vindr-pcxr/1.0.0/), [external generalization study](https://pmc.ncbi.nlm.nih.gov/articles/PMC8515154/).
 
 No archive decoded, cases approved or partition certified in Phase 1.
+
+## Measured archive update
+
+See [the executed audit](docs/dataset-audit.md) for the 5,856 decoded files, distributions, duplicate accounting and identity evidence. The earlier feasibility figures above describe the planning baseline.

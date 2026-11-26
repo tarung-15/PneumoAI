@@ -7,3 +7,7 @@ Start with [the project plan](PROJECT_PLAN.md), [architecture and verification c
 ## Working locally
 
 See [environment setup](docs/environment.md) for the Python 3.11, React and Linux CPU workflows. The transfer-learning candidate is ImageNet VGG16 with a pooled binary classification head. Follow the milestone evidence in PROJECT_STATUS.md.
+
+## Implemented milestones
+
+[Environment setup](docs/environment.md) · [Worked CNN and gradient example](docs/fundamentals.md) · [Measured dataset audit](docs/dataset-audit.md) · [Colab audit notebook](notebooks/dataset_audit.ipynb) · [Preprocessing and split requirements](docs/partitioning.md). Patient-linked research training and public app deployment are pending.
