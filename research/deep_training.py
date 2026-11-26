@@ -57,8 +57,10 @@ class ValidationAP(keras.callbacks.Callback):
         print(f"Validation average precision {logs['val_average_precision']:.6f}", flush=True)
 
 
-def dataset(images, labels, training, batch, augment=False):
-    rng = np.random.default_rng(42)
+def dataset(images, labels, training, batch, augment=False, seed=42):
+    if augment and not training:
+        raise ValueError("Augmentation requires training data")
+    rng = np.random.default_rng(seed)
     def generate():
         order = np.arange(len(images))
         if training:
@@ -78,7 +80,7 @@ def dataset(images, labels, training, batch, augment=False):
 
 
 def fit_stage(model, train_images, labels, val_images, val_labels, output,
-              epochs, learning_rate, batch, augment=False):
+              epochs, learning_rate, batch, augment=False, seed=42):
     compile_model(model, learning_rate)
     ap = ValidationAP(val_images, val_labels)
     callbacks = [
@@ -95,9 +97,9 @@ def fit_stage(model, train_images, labels, val_images, val_labels, output,
     counts = np.bincount(labels.astype(int), minlength=2)
     weights = {i: len(labels) / (2 * int(n)) for i, n in enumerate(counts)}
     model.fit(
-        dataset(train_images, labels, True, batch, augment),
+        dataset(train_images, labels, True, batch, augment, seed),
         validation_data=dataset(val_images, val_labels, False, batch),
-        epochs=epochs, callbacks=callbacks, class_weight=weights, verbose=2)
+        epochs=epochs, callbacks=callbacks, class_weight=weights, verbose=2, shuffle=False)
     return keras.models.load_model(output / "best.keras", compile=False)
 
 
