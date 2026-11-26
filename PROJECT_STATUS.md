@@ -16,3 +16,7 @@ PediCXR v1.0.0 selected as the replacement primary cohort. Published one-study-p
 Private DICOM release audit implemented. Five Windows tests passed, including synthetic duplicate pixels and an unreadable DICOM. No PediCXR files found in the project or a matching entry in Downloads. Real-cohort verification and training pending.
 
 Supplied RSNA Stage 2 archive audited. Patient linkage and pediatric counts verified. Selection as a primary opacity cohort would change the prediction target. No model was fitted.
+
+RSNA cohort v1 sealed with seed 42. Train 767 images/335 patients; validation 125/59; calibration 128/54; test 256/113. All 1276 pediatric DICOMs decoded with expected 8-bit MONOCHROME2 encoding. No exact copies or candidate pairs at normalized similarity 0.98. Negative class includes normal and other abnormal exams. Baseline development run in progress.
+
+Random Forest initial baseline completed. Best validation AP 0.696272 and ROC-AUC 0.833845. Five existing tests passed. VGG16 pneumonia-related training remains pending.

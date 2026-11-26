@@ -12,7 +12,7 @@ from zipfile import ZipFile
 import pydicom
 
 
-def audit(archive, mapping):
+def pediatric_studies(archive, mapping):
     groups = {}
     for row in json.loads(mapping.read_text(encoding="utf-8-sig")):
         match = re.fullmatch(r"(\d{8})_\d+\.png", row["img_id"])
@@ -23,9 +23,6 @@ def audit(archive, mapping):
             raise ValueError("Conflicting patient linkage")
         groups[key] = match[1]
 
-    counts = Counter()
-    patients = defaultdict(set)
-    pediatric = set()
     with ZipFile(archive) as z:
         with z.open("stage_2_detailed_class_info.csv") as stream:
             labels = {}
@@ -48,11 +45,21 @@ def audit(archive, mapping):
                 raise ValueError("Unrecognized age encoding")
             years = int(match[1]) / {"": 1, "Y": 1, "M": 12, "W": 52.18, "D": 365.25}[match[2]]
             if years < 18:
-                label = labels[key]
-                counts[label] += 1
-                patients[label].add(groups[key])
-                pediatric.add(groups[key])
-    return {"training_images": len(train), "pediatric_images": sum(counts.values()),
+                yield key, groups[key], labels[key], member
+
+
+def audit(archive, mapping):
+    counts = Counter()
+    patients = defaultdict(set)
+    pediatric = set()
+    for _, patient, label, _ in pediatric_studies(archive, mapping):
+        counts[label] += 1
+        patients[label].add(patient)
+        pediatric.add(patient)
+    with ZipFile(archive) as z:
+        total = sum(n.startswith("stage_2_train_images/") and n.endswith(".dcm")
+                    for n in z.namelist())
+    return {"training_images": total, "pediatric_images": sum(counts.values()),
             "pediatric_patients": len(pediatric), "images_by_class": dict(counts),
             "patients_by_class_nonexclusive": {k: len(v) for k, v in patients.items()}}
 
