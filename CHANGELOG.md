@@ -17,3 +17,5 @@ Added the executed RSNA pediatric cohort and NIH linkage audit.
 Implemented and trained the custom CNN, verified gradients and serialization, and recorded its actual validation results.
 
 Completed VGG16 feature extraction and block5 fine-tuning, verified cached-path and whole-model parity, and published the measured development comparison. Eight tests passed.
+
+Completed the bounded VGG search, augmentation comparison and CNN continuation. Froze the primary and benchmark models before calibration. Added training population charts and documented younger-child underrepresentation.

@@ -1,0 +1,110 @@
+{
+  "policy": "AP first; within 0.005 prefer lower uncalibrated BCE, then smaller artifact",
+  "policy_note": "The AP tolerance is an engineering tie rule.",
+  "cohort_sha256": "390f92ff54c29ecf07e43a2c392c0f2417c3f26ae0c1043bebbf0f72ef4c3be5",
+  "revision": "eaa5137ec1531278bba6b0f247f373353d88200f",
+  "candidate_results": [
+    {
+      "name": "forest-v1",
+      "family": "forest",
+      "artifact": "artifacts/forest-v1/forest.joblib",
+      "sha256": "19928063980acc93745f71f631dd3c33503b458a32e76828ba60b75fdb90d278",
+      "bytes": 2242185,
+      "validation_ap": 0.6962720440518908,
+      "validation_roc_auc": 0.8338452088452089,
+      "validation_bce": 0.5121494694763361,
+      "predictions_sha256": "d0f686357506de6aac1b301dd6109abdffe3d2d76d94e7eb4113e14a1bc4353f"
+    },
+    {
+      "name": "cnn-v1",
+      "family": "cnn",
+      "artifact": "artifacts/cnn-v1/best.keras",
+      "sha256": "a8da697aa8c7c08048bd3d8d1b43696c497fe7c7235136ad1fbdcb56239012f0",
+      "bytes": 1313231,
+      "validation_ap": 0.4916983383226301,
+      "validation_roc_auc": 0.7355651105651106,
+      "validation_bce": 0.5413083657725404,
+      "predictions_sha256": "4345bdef3e550c471e248eb880adcfbd2eb6e521f1e3f16a239cbc507d377ed3"
+    },
+    {
+      "name": "cnn-continued-v1",
+      "family": "cnn",
+      "artifact": "artifacts/cnn-continued-v1/best.keras",
+      "sha256": "e393d584527d524924be6db851a653923865eb49dcaa06c2067885b9eb2201d2",
+      "bytes": 1312531,
+      "validation_ap": 0.6059111733834874,
+      "validation_roc_auc": 0.8114250614250614,
+      "validation_bce": 0.5020651513463575,
+      "predictions_sha256": "ae602d9a7bda6dfd610fe49f30465b143bfcc18e5d5104756c0f8958e4a25273"
+    },
+    {
+      "name": "vgg-v1",
+      "family": "vgg16",
+      "artifact": "artifacts/vgg-v1/best.keras",
+      "sha256": "8b8224d486da114ef3ebc1d6703e2b2690ac7d338de7fe55698da7bd46a60f6e",
+      "bytes": 58950413,
+      "validation_ap": 0.7075184479549781,
+      "validation_roc_auc": 0.8012899262899263,
+      "validation_bce": 0.5426577864909999,
+      "predictions_sha256": "c3f3e9a307c6a459770ec2164ab5640e963c859cacbc172f5b2e83b140b52284"
+    },
+    {
+      "name": "vgg-search-v1",
+      "family": "vgg16",
+      "artifact": "artifacts/vgg-search-v1/best.keras",
+      "sha256": "3a59a9f969bbe5926192e9f9be4f5bc0a4adf7d5f45ec086568ccf2dcb51740e",
+      "bytes": 58949678,
+      "validation_ap": 0.710849998558774,
+      "validation_roc_auc": 0.8138820638820639,
+      "validation_bce": 0.5099293302076762,
+      "predictions_sha256": "3b4ec1661e08b9909c5bb6b9b13c988393536035747174e0eb039a47ee1fad46"
+    }
+  ],
+  "finalists": [
+    {
+      "name": "forest-v1",
+      "family": "forest",
+      "artifact": "artifacts/forest-v1/forest.joblib",
+      "sha256": "19928063980acc93745f71f631dd3c33503b458a32e76828ba60b75fdb90d278",
+      "bytes": 2242185,
+      "validation_ap": 0.6962720440518908,
+      "validation_roc_auc": 0.8338452088452089,
+      "validation_bce": 0.5121494694763361,
+      "predictions_sha256": "d0f686357506de6aac1b301dd6109abdffe3d2d76d94e7eb4113e14a1bc4353f"
+    },
+    {
+      "name": "cnn-continued-v1",
+      "family": "cnn",
+      "artifact": "artifacts/cnn-continued-v1/best.keras",
+      "sha256": "e393d584527d524924be6db851a653923865eb49dcaa06c2067885b9eb2201d2",
+      "bytes": 1312531,
+      "validation_ap": 0.6059111733834874,
+      "validation_roc_auc": 0.8114250614250614,
+      "validation_bce": 0.5020651513463575,
+      "predictions_sha256": "ae602d9a7bda6dfd610fe49f30465b143bfcc18e5d5104756c0f8958e4a25273"
+    },
+    {
+      "name": "vgg-search-v1",
+      "family": "vgg16",
+      "artifact": "artifacts/vgg-search-v1/best.keras",
+      "sha256": "3a59a9f969bbe5926192e9f9be4f5bc0a4adf7d5f45ec086568ccf2dcb51740e",
+      "bytes": 58949678,
+      "validation_ap": 0.710849998558774,
+      "validation_roc_auc": 0.8138820638820639,
+      "validation_bce": 0.5099293302076762,
+      "predictions_sha256": "3b4ec1661e08b9909c5bb6b9b13c988393536035747174e0eb039a47ee1fad46"
+    }
+  ],
+  "primary": "vgg-search-v1",
+  "calibration_plan": {
+    "method": "regularized logistic sigmoid on raw logits, C=1",
+    "threshold": "highest score threshold with empirical calibration sensitivity >= 0.95",
+    "report": "calibration fit results are apparent estimates"
+  },
+  "test_plan": {
+    "models": "one frozen finalist per family",
+    "confidence_intervals": "1000 patient-cluster bootstrap replicates, seed 2026",
+    "thresholds": "freeze all calibrated transforms and thresholds before test inference",
+    "post_test_tuning": "any subsequent model changes require new independent evidence"
+  }
+}

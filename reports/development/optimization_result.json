@@ -1,0 +1,23 @@
+{
+  "best_head_lr": 0.001,
+  "best_head_dropout": 0.4,
+  "head_mean_ap": 0.6449415016609775,
+  "augmented_mean_ap": 0.6223341292001459,
+  "augmentation_selected": false,
+  "seed_representative": 42,
+  "frozen": {
+    "validation_average_precision": 0.6347484186665224,
+    "validation_roc_auc": 0.7819410319410319,
+    "validation_bce": 0.5905534029006958
+  },
+  "finetuned": {
+    "validation_average_precision": 0.710849998558774,
+    "validation_roc_auc": 0.8138820638820639,
+    "validation_bce": 0.5099292993545532
+  },
+  "selected": "finetuned",
+  "seconds": 1130.0740886999993,
+  "model_sha256": "3a59a9f969bbe5926192e9f9be4f5bc0a4adf7d5f45ec086568ccf2dcb51740e",
+  "bytes": 58949678,
+  "reload_cached_parity": "passed"
+}

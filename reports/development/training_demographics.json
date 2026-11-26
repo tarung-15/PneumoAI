@@ -1,0 +1,17 @@
+{
+  "training_images": 767,
+  "source_classes": {
+    "Normal": 273,
+    "No Lung Opacity / Not Normal": 262,
+    "Lung Opacity": 232
+  },
+  "age_bands": {
+    "12–17": 423,
+    "1–5": 48,
+    "6–11": 296
+  },
+  "views": {
+    "AP": 429,
+    "PA": 338
+  }
+}

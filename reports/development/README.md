@@ -23,3 +23,19 @@ Reproduce the aggregate chart in PowerShell from the project root:
 ```
 
 Local run directories and image-level predictions remain private. The final test set, operating threshold, calibration and external validation remain pending. The dataset target is an opacity annotation associated with possible pneumonia. No medical diagnostic claim follows from these experiments.
+
+## Training population
+
+The 767 training images include 232 positive opacities, 273 normal radiographs and 262 other abnormal radiographs without annotated opacity. Ages 1–5 contribute 48 images; ages 6–11 contribute 296; ages 12–17 contribute 423. AP and PA views contribute 429 and 338 images respectively. The small younger-child sample is a limitation. These descriptive counts concern training only.
+
+[Training distribution](training_distribution.png) · [Aggregate demographics](training_demographics.json)
+
+## Completed optimization
+
+A bounded VGG head grid tested learning rates 0.001/0.0003 and dropout 0.2/0.4 at seeds 42 and 73. The chosen head configuration was LR 0.001 with dropout 0.4. Its mean AP was 0.644942. Adding one mild training-only augmented view per image reduced mean AP to 0.622334, and augmentation remained unselected. The final single-seed block5 fine-tuning reached AP 0.710850 and ROC-AUC 0.813882. This is a small improvement over the initial VGG run.
+
+The continued CNN reached AP 0.605911 and ROC-AUC 0.811425 after the declared eight additional epochs. The original forest remains at AP 0.696272 and ROC-AUC 0.833845. The frozen primary development choice is vgg-search-v1. Model selection used validation AP, with differences within 0.005 treated as engineering ties resolved by lower uncalibrated BCE and then saved artifact size.
+
+[Search chart](optimization.png) · [All ten head trials](optimization_trials.csv) · [Aggregate search results](optimization_result.json) · [Frozen choices and hashes](selection.json) · [Methods](../../docs/optimization.md)
+
+Repeated seeds cover the head search. Fine-tuning seed variability, external generalization and calibration remain additional limitations. Private augmentation montages were inspected for gross geometry and laterality on four paired training images. A radiologist augmentation review has not been performed. The comparison concerns these pipelines under their stated budgets.
