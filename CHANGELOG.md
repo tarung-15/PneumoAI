@@ -15,3 +15,5 @@ Added aggregate private DICOM decoding and cross-partition pixel checks.
 Added the executed RSNA pediatric cohort and NIH linkage audit.
 
 Implemented and trained the custom CNN, verified gradients and serialization, and recorded its actual validation results.
+
+Completed VGG16 feature extraction and block5 fine-tuning, verified cached-path and whole-model parity, and published the measured development comparison. Eight tests passed.

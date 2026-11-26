@@ -8,10 +8,12 @@ Intended use is educational research on approved de-identified pediatric frontal
 |---|---:|---:|
 | HOG + Random Forest | 0.696272 | 0.833845 |
 | Custom CNN, 12 epochs, seed 42 | 0.491698 | 0.735565 |
+| Frozen VGG16 | 0.687963 | 0.798833 |
+| Fine-tuned VGG16 | 0.707518 | 0.801290 |
 
 Validation has 125 images from 59 patients. The models were selected using these same validation outcomes, so these figures are development comparisons. The CNN has 102,033 parameters, uses model-owned 1/255 rescaling, and returns a scalar logit. Sigmoid converts the logit to an uncalibrated model score. Training lasted 444.79 seconds on the Windows CPU environment. The saved training checkpoint is 1,313,231 bytes and includes training state.
 
-No final model has been selected. VGG16 transfer learning, fine-tuning, repeated seeds, operating threshold, calibration, final independent evaluation and latency benchmarks remain pending. The test partition contains 256 exams from 113 different patients and remains reserved.
+VGG16 transfer learning and block5 fine-tuning completed. The selected VGG development export has 14,715,201 parameters, is 58,950,413 bytes and passed the raw-input versus cached-feature reload check. No final model has been selected. Repeated seeds, operating threshold, calibration, final independent evaluation and latency benchmarks remain pending. The test partition contains 256 exams from 113 different patients and remains reserved.
 
 ## Limitations
 

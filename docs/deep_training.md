@@ -54,3 +54,19 @@ A high training score with weak validation performance suggests overfitting or d
 ## Completion gates
 
 Confirm the manifest seal, model serialization, histories and measured validation predictions. Record failures and compute duration. Then compare frozen and fine-tuned transfer learning and conduct a bounded optimization phase. Calibration and final test release follow model selection. Suggested commit: implement and verify convolutional classifiers with reproducible development training.
+
+## CPU-efficient VGG16 experiment
+
+Run the following from the project root in PowerShell:
+
+```powershell
+.\.venv\Scripts\python -m research.vgg_transfer artifacts/rsna-v1 artifacts/vgg-v1
+```
+
+In Colab use `!python -m research.vgg_transfer artifacts/rsna-v1 artifacts/vgg-colab-v1` after the environment and private cohort checks in notebooks/convolutional_training.ipynb. The notebook itself has not been executed in hosted Colab.
+
+Frozen layers produce the same feature maps for a fixed image. The VGG script computes each development image's block4 output (14×14×512) and global-pooled block5 output (512) once and caches them in memory. The frozen-head model consumes the 512-vector. It trains up to 20 epochs at LR 0.001. The fine-tuning model consumes the 14×14×512 map and updates block5 plus the head for up to four epochs at LR 0.00001. Caching is valid here because lower layers stay frozen and this initial experiment uses no augmentation. Augmenting an input would change those features.
+
+The script exports the whole image model after each stage, selects by validation average precision, reloads the selected export and compares its raw-image predictions to its cached-path predictions. It records both stages and their learning curves. No final threshold is chosen by this script.
+
+The cached no-top ImageNet VGG16 weights matched the official Keras MD5 6d6bbae143d832006294945121d1f1fc before the local experiment.

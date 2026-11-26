@@ -1,24 +1,26 @@
 # Project status — 2026-11-26
 
+## Active research task
+
+PneumoAI predicts the RSNA radiographic lung-opacity annotation in patients under 18. Normal and other abnormal images without annotated opacity form the negative class. The task is an educational research comparison. Source clinical diagnoses are unavailable.
+
+## Verified milestones
+
 | Phase | Evidence |
 |---|---|
-|1 — Requirements|Design and release gates verified. VGG16 is the transfer model requested by the owner. HOG/Random Forest and scratch CNN remain comparators.|
-|2 — Environment and GitHub|Public repository at https://github.com/tarung-15/PneumoAI. Windows Python 3.11 and Linux Docker synthetic VGG16 train/gradient/reload tests passed. TensorFlow 2.21.0, Keras 3.15.1, Django 5.2.19, DRF 3.18.3. Separate transitive locks. React 19.3.1, Bootstrap 5.3.9, Vite 7.3.8 installed.|
-|3 — Fundamentals|Executed hand-derived convolution and backpropagation. Scalar example gradient −2.5 and BCE 0.693147 → 0.251929.|
-|4 — Dataset and EDA|Verified archive checksum, source counts, decode outcomes, repeated roots, exact duplicates, review candidates, dimensions and acquisition shortcuts. Wrote local figures. See docs/dataset-audit.md.|
-|5 — Preprocessing and splits|Real development samples from both classes transformed successfully. Seeded augmentation checked on synthetic data. Three pytest tests passed. Synthetic patient linkage produced group-disjoint manifests. Real split blocked pending verified, de-identified patient linkage or an approved alternative cohort.|
-|6–20|Pending. No pneumonia-trained weights, clinical performance, validated operating threshold or live application.|
+|1 — Requirements|Architecture, public sample policy, risk register and release criteria documented.|
+|2 — Environment and GitHub|Windows Python 3.11 and Linux Docker synthetic runtime checks passed. Platform locks recorded. Public repository is github.com/tarung-15/PneumoAI.|
+|3 — Fundamentals|Convolution and chain-rule example executed, with the expected gradient and loss reduction.|
+|4 — Dataset audit|Kaggle review retained as historical evidence. Active RSNA pediatric cohort has 1,276 decoded images from 561 linked NIH patients.|
+|5 — Preprocessing and split|224×224 tensors, immutable manifests and patient grouping verified. Train 767 images/335 patients, validation 125/59, calibration 128/54 and test 256/113.|
+|6 — Random Forest|Four HOG/forest trials completed. Best validation AP 0.696272 and ROC-AUC 0.833845.|
+|7 — Custom CNN|12 epochs completed. Validation AP 0.491698, ROC-AUC 0.735565, BCE 0.541308. Checkpoint and curves saved locally.|
+|8 — VGG16|Frozen head fitted for 20 epochs; block5 fine-tuned for four epochs at LR 0.00001. Fine-tuned validation AP 0.707518 and ROC-AUC 0.801290. Exported full model passes raw-image versus cached-path reload comparison.|
+|9–12 — Research follow-up|Optimization, repeat seeds, augmentation comparisons, calibration, final model selection, independent evaluation, Grad-CAM and failure analysis pending.|
+|13–20 — Application and release|Django/React implementation, full-stack checks, production containers, CI/CD, public deployment and final portfolio materials pending.|
 
-Colab audit notebook added. Its underlying audit ran on Windows; the notebook has not been executed in hosted Colab. Linux smoke testing used a dependency-resolved image; the Dockerfile now pins its base and frozen environment for subsequent builds. No public samples have been approved.
+The complete local suite passed 8 tests in 33.48 seconds after phase 8. NumPy/Keras emitted deprecation warnings during the serialization test; outputs still matched the saved model. Initial CNN and VGG runs use seed 42 with no augmentation. A selected model and calibrated operating threshold have not been released. The 256-image test partition remains reserved for frozen evaluation.
 
-PediCXR v1.0.0 selected as the replacement primary cohort. Published one-study-per-patient provenance and radiologist labels verified. Phase 4 must be repeated for this cohort. Restricted data access and a real release preflight are pending. The Kaggle audit remains historical.
+VGG16's full selected development model has 14,715,201 parameters and is 58,950,413 bytes. The complete transfer run took 525.51 seconds on CPU, including 233.50 seconds caching lower-layer features. It is stored at artifacts/vgg-v1/best.keras. The custom CNN is at artifacts/cnn-v1/best.keras. These private artifact directories are excluded from Git.
 
-Private DICOM release audit implemented. Five Windows tests passed, including synthetic duplicate pixels and an unreadable DICOM. No PediCXR files found in the project or a matching entry in Downloads. Real-cohort verification and training pending.
-
-Supplied RSNA Stage 2 archive audited. Patient linkage and pediatric counts verified. Selection as a primary opacity cohort would change the prediction target. No model was fitted.
-
-RSNA cohort v1 sealed with seed 42. Train 767 images/335 patients; validation 125/59; calibration 128/54; test 256/113. All 1276 pediatric DICOMs decoded with expected 8-bit MONOCHROME2 encoding. No exact copies or candidate pairs at normalized similarity 0.98. Negative class includes normal and other abnormal exams. Baseline development run in progress.
-
-Random Forest initial baseline completed. Best validation AP 0.696272 and ROC-AUC 0.833845. Five existing tests passed. VGG16 pneumonia-related training remains pending.
-
-Phase 7 custom CNN verified. Synthetic model tests passed and the real 12-epoch development run completed. Validation AP 0.491698, ROC-AUC 0.735565. Learning curves saved. Phase 8 VGG16 is next.
+The training notebook has been generated but has not run in hosted Colab. Windows real-data experiments are recorded. No public samples have been approved and no public prediction service is deployed. Phase 8 aggregate reports contain no patient identifiers.

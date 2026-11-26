@@ -11,3 +11,7 @@ See [environment setup](docs/environment.md) for the Python 3.11, React and Linu
 ## Implemented milestones
 
 [Environment setup](docs/environment.md) � [Worked CNN and gradient example](docs/fundamentals.md) � [Measured dataset audit](docs/dataset-audit.md) � [Colab audit notebook](notebooks/dataset_audit.ipynb) � [Preprocessing and split requirements](docs/partitioning.md). Patient-linked research training and public app deployment are pending.
+
+## Measured development experiments
+
+The custom CNN and VGG16 have completed initial training. [Actual comparison results](reports/development/README.md) include the Random Forest baseline and limitations. [Training guide](docs/deep_training.md) explains tensor dimensions, mathematics and run commands. The test set and final operating point remain reserved.
