@@ -6,8 +6,13 @@ from pathlib import Path
 import pandas as pd
 
 
-def study_ids(folder):
+def study_files(folder):
     files = [p for p in folder.rglob("*") if p.is_file() and p.suffix.lower() in {"", ".dicom", ".dcm"} and not p.name.startswith(".")]
+    return files
+
+
+def study_ids(folder):
+    files = study_files(folder)
     ids = {p.stem for p in files}
     if not files or len(ids) != len(files):
         raise ValueError("Missing studies or repeated image identifiers within a split")

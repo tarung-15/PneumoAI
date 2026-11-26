@@ -33,3 +33,13 @@ With authorized files in the private environment, run the following from the pro
 The check compares DICOM filename identifiers against the annotation identifiers in both splits, rejects overlaps and verifies release counts. It reads only the image_id column and does not decode files or validate diagnoses. Next validate DICOM photometric interpretation, intensity windowing and duplicate content before splitting development cases. Synthetic tests have run. Restricted records have not been accessed.
 
 [PhysioNet release and access agreement](https://physionet.org/content/vindr-pcxr/1.0.0/) · [Authors' data descriptor](https://www.nature.com/articles/s41597-023-02102-5) · [NIH pediatric external study](https://pmc.ncbi.nlm.nih.gov/articles/PMC8515154/)
+
+### Private DICOM audit
+
+In the authorized environment, from the repository root on Windows:
+
+```powershell
+.\.venv\Scripts\python -m research.pedicxr_audit data/pedicxr
+```
+
+Pass the directory containing train/ and test/ if your download has another root. This first verifies release membership, then decodes the pixel array of every study and prints aggregate dimensions, photometric modes, transfer syntaxes, decoder failure counts and exact-pixel duplication by split. It exits unsuccessfully on any decoding failure or exact cross-split pixel match. Missing compression codecs can cause decoding failures; check the transfer syntax privately before adding the corresponding decoder. Pixel hashes compare stored intensities; this check alone does not detect near copies. The command emits no patient identifiers, images or test labels.

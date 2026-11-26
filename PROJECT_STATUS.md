@@ -12,3 +12,5 @@
 Colab audit notebook added. Its underlying audit ran on Windows; the notebook has not been executed in hosted Colab. Linux smoke testing used a dependency-resolved image; the Dockerfile now pins its base and frozen environment for subsequent builds. No public samples have been approved.
 
 PediCXR v1.0.0 selected as the replacement primary cohort. Published one-study-per-patient provenance and radiologist labels verified. Phase 4 must be repeated for this cohort. Restricted data access and a real release preflight are pending. The Kaggle audit remains historical.
+
+Private DICOM release audit implemented. Five Windows tests passed, including synthetic duplicate pixels and an unreadable DICOM. No PediCXR files found in the project or a matching entry in Downloads. Real-cohort verification and training pending.

@@ -9,3 +9,5 @@ Adopted VGG16 preprocessing and fine-tuning, initialized the repository and adde
 Verified Windows and Linux VGG16 runtime checks. Added an executed fundamentals lesson, measured dataset audit, Colab audit notebook, shared preprocessing and a tested group-aware partition builder. Documented unresolved patient linkage.
 
 Selected PediCXR as the replacement cohort and added a test-outcome-blind inventory check.
+
+Added aggregate private DICOM decoding and cross-partition pixel checks.
