@@ -43,3 +43,13 @@ In the authorized environment, from the repository root on Windows:
 ```
 
 Pass the directory containing train/ and test/ if your download has another root. This first verifies release membership, then decodes the pixel array of every study and prints aggregate dimensions, photometric modes, transfer syntaxes, decoder failure counts and exact-pixel duplication by split. It exits unsuccessfully on any decoding failure or exact cross-split pixel match. Missing compression codecs can cause decoding failures; check the transfer syntax privately before adding the corresponding decoder. Pixel hashes compare stored intensities; this check alone does not detect near copies. The command emits no patient identifiers, images or test labels.
+
+## RSNA Stage 2 feasibility audit
+
+The user-supplied ZIP has 26,684 labeled training exams and 3,000 challenge test images. Reading only training DICOM headers, collapsing repeated annotation rows per exam and joining the official RSNA-to-NIH mapping yielded 1,276 under-18 exams from 561 unique NIH patients. Counts were 385 lung opacity (140 patients), 462 normal (354), and 429 other abnormal without lung opacity (222). Patients may appear in multiple classes. Group by original NIH patient prefix across all included exams. The challenge UUID alone identifies an exam. The positive target is a radiographic opacity judged compatible with possible pneumonia. An experiment using this cohort must name that target explicitly. The 3,000 challenge test images have no reference labels in this ZIP; any scored holdout must be reserved by patient from the labeled pool before tuning. Challenge test pixels were untouched.
+
+Reproduce from the repository root after saving the official mapping locally:
+```powershell
+.\.venv\Scripts\python -m research.rsna_feasibility data/rsna-pneumonia-detection-challenge.zip data/rsna-nih-mapping.json
+```
+[RSNA archive, terms and mapping](https://www.rsna.org/artificial-intelligence/ai-image-challenge/rsna-pneumonia-detection-challenge-2018) · [Annotation protocol](https://pubs.rsna.org/doi/10.1148/ryai.2019180041)

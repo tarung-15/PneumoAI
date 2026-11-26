@@ -11,3 +11,5 @@ Verified Windows and Linux VGG16 runtime checks. Added an executed fundamentals 
 Selected PediCXR as the replacement cohort and added a test-outcome-blind inventory check.
 
 Added aggregate private DICOM decoding and cross-partition pixel checks.
+
+Added the executed RSNA pediatric cohort and NIH linkage audit.
