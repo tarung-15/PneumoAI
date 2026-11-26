@@ -19,3 +19,17 @@ No archive decoded, cases approved or partition certified in Phase 1.
 ## Measured archive update
 
 See [the executed audit](docs/dataset-audit.md) for the 5,856 decoded files, distributions, duplicate accounting and identity evidence. The earlier feasibility figures above describe the planning baseline.
+
+## Replacement primary cohort selected on 2026-11-26
+
+PediCXR (VinDr-PCXR v1.0.0) comprises 9,125 pediatric studies from Vietnam. The authors document one radiograph per distinct patient, with 7,728 official training studies and 1,397 official test studies. Use the anonymous study identifier as the grouping key specifically for this release. A new population requires new prevalence, view, age and label audits. Keep the test partition sealed. The proposed binary comparison uses explicit pneumonia-related global diagnoses (including bronchopneumonia) versus explicit No finding. Confirm exact spellings, reader rules, co-labels and ambiguous exclusions from training metadata before freezing the mapping. Other diseases and missing labels cannot automatically supply negative cases. This comparison estimates performance against normal controls only.
+
+Files are restricted to registered users signing the PhysioNet agreement. Keep source DICOMs, annotations and derived previews within an authorized private environment. Each person accessing the records needs their own authorized access. Use separately reviewed and licensed public samples for the eventual demo and review model release terms before publication. The NIH pediatric subset is a possible external comparison with report-derived labels and different reference quality.
+
+With authorized files in the private environment, run the following from the project root:
+```powershell
+.\.venv\Scripts\python research/pedicxr_preflight.py data/pedicxr
+```
+The check compares DICOM filename identifiers against the annotation identifiers in both splits, rejects overlaps and verifies release counts. It reads only the image_id column and does not decode files or validate diagnoses. Next validate DICOM photometric interpretation, intensity windowing and duplicate content before splitting development cases. Synthetic tests have run. Restricted records have not been accessed.
+
+[PhysioNet release and access agreement](https://physionet.org/content/vindr-pcxr/1.0.0/) · [Authors' data descriptor](https://www.nature.com/articles/s41597-023-02102-5) · [NIH pediatric external study](https://pmc.ncbi.nlm.nih.gov/articles/PMC8515154/)
