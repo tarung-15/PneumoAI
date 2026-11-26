@@ -103,8 +103,9 @@ def fit_stage(model, train_images, labels, val_images, val_labels, output,
     return keras.models.load_model(output / "best.keras", compile=False)
 
 
-def run(cohort, output, family="cnn", epochs=12, batch=16, augment=False):
-    keras.utils.set_random_seed(42)
+def run(cohort, output, family="cnn", epochs=12, batch=16, augment=False,
+        seed=42, learning_rate=1e-3, initial_model=None):
+    keras.utils.set_random_seed(seed)
     tf.config.threading.set_intra_op_parallelism_threads(4)
     tf.config.threading.set_inter_op_parallelism_threads(1)
     tf.config.experimental.enable_op_determinism()
@@ -116,17 +117,27 @@ def run(cohort, output, family="cnn", epochs=12, batch=16, augment=False):
         raise ValueError("Patient overlap")
     if family == "vgg16":
         images = {k: np.repeat(v, 3, axis=-1) for k, v in images.items()}
-    config = dict(family=family, epochs=epochs, batch=batch, augment=augment, seed=42,
-                  learning_rate=1e-3, python=platform.python_version(),
+    config = dict(family=family, epochs=epochs, batch=batch, augment=augment, seed=seed,
+                  learning_rate=learning_rate, python=platform.python_version(),
                   tensorflow=tf.__version__, keras=keras.__version__,
                   revision=subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip(),
                   cohort_seal_sha256=hashlib.sha256((cohort / "seal.json").read_bytes()).hexdigest())
+    if initial_model is not None:
+        if family != "cnn":
+            raise ValueError("Checkpoint continuation supports the custom CNN")
+        config["initial_model_sha256"] = hashlib.sha256(initial_model.read_bytes()).hexdigest()
+        config["optimizer_state"] = "fresh Adam"
     (output / "config.json").write_text(json.dumps(config, indent=2))
     start = time.perf_counter()
-    model = custom_cnn() if family == "cnn" else vgg16()
+    if initial_model is None:
+        model = custom_cnn() if family == "cnn" else vgg16()
+    else:
+        model = keras.models.load_model(initial_model, compile=False)
+        if model.input_shape != (None, 224, 224, 1) or model.output_shape != (None, 1):
+            raise ValueError("Unexpected checkpoint input/output contract")
     model = fit_stage(model, images["train"], frames["train"].label.to_numpy(),
                       images["validation"], frames["validation"].label.to_numpy(),
-                      output, epochs, 1e-3, batch, augment)
+                      output, epochs, learning_rate, batch, augment, seed)
     score = scores(model, images["validation"])
     frame = frames["validation"].assign(score=score)
     frame.to_csv(output / "validation_predictions.csv", index=False)
@@ -147,4 +158,7 @@ if __name__ == "__main__":
     p.add_argument("--epochs", type=int, default=12)
     p.add_argument("--batch", type=int, default=16)
     p.add_argument("--augment", action="store_true")
+    p.add_argument("--seed", type=int, default=42)
+    p.add_argument("--learning-rate", type=float, default=1e-3)
+    p.add_argument("--initial-model", type=Path)
     run(**vars(p.parse_args()))
