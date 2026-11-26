@@ -1,0 +1,17 @@
+﻿.env
+.env.*
+!.env.example
+.venv/
+__pycache__/
+.pytest_cache/
+node_modules/
+dist/
+data/
+artifacts/
+checkpoints/
+.ipynb_checkpoints/
+*.keras
+*.h5
+*.sqlite3
+*.log
+kaggle.json

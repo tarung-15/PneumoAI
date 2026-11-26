@@ -1,0 +1,7 @@
+FROM python:3.11-slim
+ENV PYTHONDONTWRITEBYTECODE=1 PIP_NO_CACHE_DIR=1 TF_CPP_MIN_LOG_LEVEL=2
+WORKDIR /workspace
+COPY requirements.txt .
+RUN python -m pip install -q -r requirements.txt && python -m pip check
+COPY scripts/check_environment.py scripts/
+CMD ["python", "scripts/check_environment.py"]

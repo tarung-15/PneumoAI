@@ -1,0 +1,9 @@
+# PneumoAI
+
+An educational research project for comparing classifiers on pediatric anterior-posterior chest radiographs. The prediction target is the source dataset label. The proposed public service accepts curated sample identifiers only. A model score describes the model output. It cannot diagnose disease, recommend treatment or support decisions about an individual.
+
+Start with [the project plan](PROJECT_PLAN.md), [architecture and verification contract](ARCHITECTURE.md), [dataset card](DATASET_CARD.md), [experiment protocol](EXPERIMENTS.md), [model card](MODEL_CARD.md) and [current status](PROJECT_STATUS.md). No runnable service or trained model has been released.
+
+## Working locally
+
+See [environment setup](docs/environment.md) for the Python 3.11, React and Linux CPU workflows. The transfer-learning candidate is ImageNet VGG16 with a pooled binary classification head. Follow the milestone evidence in PROJECT_STATUS.md.

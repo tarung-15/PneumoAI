@@ -1,0 +1,8 @@
+.git
+.venv
+data
+artifacts
+node_modules
+.env
+*.log
+__pycache__

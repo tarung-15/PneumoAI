@@ -1,0 +1,15 @@
+tensorflow>=2.18,<3
+Django>=5.2,<5.3
+djangorestframework>=3.16,<4
+django-cors-headers>=4,<5
+numpy
+pandas
+scikit-learn
+scikit-image
+Pillow
+opencv-python-headless
+matplotlib
+seaborn
+pytest
+pytest-django
+gunicorn
