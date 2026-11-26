@@ -13,3 +13,7 @@ No runs yet. Each row will record run ID, commit, archive/split hashes, environm
 RSNA v1 baseline protocol: HOG with 9 orientations, 16-pixel cells and 2x2 blocks. Four forests with 300 trees, depths 8/unbounded and minimum leaves 2/5. Select validation average precision. Calibration and test remain reserved.
 
 Executed forest-v1. Best validation average precision 0.696272 and ROC-AUC 0.833845 on 125 validation images, selected depth unbounded/minimum leaf 5. Four trials completed. These are selection-set results. Final test evaluation pending.
+
+Phase 7 predeclared run cnn-v1: 16/32/64/128-filter blocks, 12 epochs maximum, Adam 0.001, batch 16, class weights from training only, no augmentation for initial comparison, seed 42. Checkpoint by exact validation AP, early stopping patience 4, LR plateau patience 2. Single seed initially; generalization and repeat-seed checks remain later requirements.
+
+Executed cnn-v1: 12 epochs, best validation AP 0.491698, ROC-AUC 0.735565, BCE 0.541308, 102033 parameters, 444.79 seconds. Checkpoint and all learning curves saved locally. Model target is RSNA opacity. Generic provenance recorded the parent source revision; implementation files were uncommitted during this first run.

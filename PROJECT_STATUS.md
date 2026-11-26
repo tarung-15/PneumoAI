@@ -20,3 +20,5 @@ Supplied RSNA Stage 2 archive audited. Patient linkage and pediatric counts veri
 RSNA cohort v1 sealed with seed 42. Train 767 images/335 patients; validation 125/59; calibration 128/54; test 256/113. All 1276 pediatric DICOMs decoded with expected 8-bit MONOCHROME2 encoding. No exact copies or candidate pairs at normalized similarity 0.98. Negative class includes normal and other abnormal exams. Baseline development run in progress.
 
 Random Forest initial baseline completed. Best validation AP 0.696272 and ROC-AUC 0.833845. Five existing tests passed. VGG16 pneumonia-related training remains pending.
+
+Phase 7 custom CNN verified. Synthetic model tests passed and the real 12-epoch development run completed. Validation AP 0.491698, ROC-AUC 0.735565. Learning curves saved. Phase 8 VGG16 is next.

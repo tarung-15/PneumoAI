@@ -13,3 +13,5 @@ Selected PediCXR as the replacement cohort and added a test-outcome-blind invent
 Added aggregate private DICOM decoding and cross-partition pixel checks.
 
 Added the executed RSNA pediatric cohort and NIH linkage audit.
+
+Implemented and trained the custom CNN, verified gradients and serialization, and recorded its actual validation results.

@@ -1,8 +1,8 @@
 # PneumoAI
 
-An educational research project for comparing classifiers on pediatric anterior-posterior chest radiographs. The prediction target is the source dataset label. The proposed public service accepts curated sample identifiers only. A model score describes the model output. It cannot diagnose disease, recommend treatment or support decisions about an individual.
+An educational research project comparing classifiers on pediatric frontal RSNA chest radiographs. The target is annotated lung opacity compatible with possible pneumonia. Normal and other abnormal exams without annotated opacity form the negative class. The proposed public service accepts curated sample identifiers only. A model score describes the model output. It cannot diagnose disease, recommend treatment or support decisions about an individual.
 
-Start with [the project plan](PROJECT_PLAN.md), [architecture and verification contract](ARCHITECTURE.md), [dataset card](DATASET_CARD.md), [experiment protocol](EXPERIMENTS.md), [model card](MODEL_CARD.md) and [current status](PROJECT_STATUS.md). No runnable service or trained model has been released.
+Start with [the project plan](PROJECT_PLAN.md), [architecture and verification contract](ARCHITECTURE.md), [dataset card](DATASET_CARD.md), [experiment protocol](EXPERIMENTS.md), [model card](MODEL_CARD.md) and [current status](PROJECT_STATUS.md). Local baseline training has begun. Public model artifacts and the application await independent evaluation.
 
 ## Working locally
 
@@ -10,4 +10,4 @@ See [environment setup](docs/environment.md) for the Python 3.11, React and Linu
 
 ## Implemented milestones
 
-[Environment setup](docs/environment.md) · [Worked CNN and gradient example](docs/fundamentals.md) · [Measured dataset audit](docs/dataset-audit.md) · [Colab audit notebook](notebooks/dataset_audit.ipynb) · [Preprocessing and split requirements](docs/partitioning.md). Patient-linked research training and public app deployment are pending.
+[Environment setup](docs/environment.md) ï¿½ [Worked CNN and gradient example](docs/fundamentals.md) ï¿½ [Measured dataset audit](docs/dataset-audit.md) ï¿½ [Colab audit notebook](notebooks/dataset_audit.ipynb) ï¿½ [Preprocessing and split requirements](docs/partitioning.md). Patient-linked research training and public app deployment are pending.

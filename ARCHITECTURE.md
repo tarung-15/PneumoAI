@@ -42,3 +42,7 @@ CI gates: lint, pytest, frontend build/tests, golden transform parity, dependenc
 |Medical overinterpretation|Review interface language and report exports|Label outputs as dataset predictions, include limitations beside score and saliency|Review each public prediction surface and sample report|
 
 Any clinical-use proposal requires a separate intended use, representative multisite and prospective clinical validation, human factors evaluation, privacy and risk management, quality systems, monitoring and jurisdiction-specific regulatory review. This release authorizes educational demonstration only.
+
+## Active RSNA task
+
+The active primary cohort is the under-18 subset of the labeled RSNA Stage 2 pool. Positive means Lung Opacity. Negative includes Normal and No Lung Opacity / Not Normal. NIH patient linkage groups repeated examinations before splitting. Seed-42 partitions allocate about 60% training, 10% validation, 10% calibration and 20% independent testing. Challenge test images lack local reference outcomes and are excluded from scored evaluation. Custom CNN and VGG16 export logits with model-owned preprocessing; API scores apply sigmoid. Clinical diagnoses are outside the prediction target.
