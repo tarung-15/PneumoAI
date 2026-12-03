@@ -1,0 +1,117 @@
+{
+  "checkpoint_sha256": "3a59a9f969bbe5926192e9f9be4f5bc0a4adf7d5f45ec086568ccf2dcb51740e",
+  "threshold": 0.08649760627838238,
+  "validation": {
+    "exams": 125,
+    "patients": 59,
+    "tp": 34,
+    "fp": 61,
+    "tn": 27,
+    "fn": 3
+  },
+  "groups": {
+    "view": {
+      "AP": {
+        "exams": 60,
+        "patients": 23,
+        "tp": 29,
+        "fp": 30,
+        "tn": 0,
+        "fn": 1
+      },
+      "PA": {
+        "exams": 65,
+        "patients": 45,
+        "tp": 5,
+        "fp": 31,
+        "tn": 27,
+        "fn": 2
+      }
+    },
+    "age_band": {
+      "0-5": {
+        "exams": 13,
+        "patients": 11,
+        "tp": 3,
+        "fp": 9,
+        "tn": 1,
+        "fn": 0
+      },
+      "12-17": {
+        "exams": 79,
+        "patients": 37,
+        "tp": 18,
+        "fp": 39,
+        "tn": 20,
+        "fn": 2
+      },
+      "6-11": {
+        "exams": 33,
+        "patients": 13,
+        "tp": 13,
+        "fp": 13,
+        "tn": 6,
+        "fn": 1
+      }
+    },
+    "source_class": {
+      "Lung Opacity": {
+        "exams": 37,
+        "patients": 12,
+        "tp": 34,
+        "fp": 0,
+        "tn": 0,
+        "fn": 3
+      },
+      "No Lung Opacity / Not Normal": {
+        "exams": 34,
+        "patients": 22,
+        "tp": 0,
+        "fp": 26,
+        "tn": 8,
+        "fn": 0
+      },
+      "Normal": {
+        "exams": 54,
+        "patients": 39,
+        "tp": 0,
+        "fp": 35,
+        "tn": 19,
+        "fn": 0
+      }
+    }
+  },
+  "perturbations": {
+    "border": {
+      "pixels": 6912,
+      "flips": 10,
+      "flip_rate": 0.08,
+      "patient_bootstrap_95": [
+        0.033783783783783786,
+        0.13954113528382092
+      ],
+      "positive_to_negative": 1,
+      "negative_to_positive": 9,
+      "mean_delta": -0.028148753567053375,
+      "median_abs_delta": 0.04692538806510277
+    },
+    "center": {
+      "pixels": 6912,
+      "flips": 30,
+      "flip_rate": 0.24,
+      "patient_bootstrap_95": [
+        0.15171392921960072,
+        0.33600707964601767
+      ],
+      "positive_to_negative": 0,
+      "negative_to_positive": 30,
+      "mean_delta": 0.23732592559998855,
+      "median_abs_delta": 0.22607975405001074
+    }
+  },
+  "synthetic_non_radiographs": {
+    "black": 0.56351072540413,
+    "gray": 0.5426892346623847,
+    "noise": 0.8405011242839997
+  }
+}

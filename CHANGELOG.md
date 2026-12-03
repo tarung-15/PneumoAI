@@ -27,3 +27,7 @@ Verified the frozen internal evaluation and published aggregate comparison table
 ## Phase 11 explanations
 
 Added VGG16 Grad-CAM, verification tests and a private validation-panel generator. [Grad-CAM guide](docs/gradcam.md)
+
+## Phase 12 failure analysis
+
+Border masking changed 10 of 125 validation decisions and equal-area center masking changed 30. VGG16 flagged all 30 reference-negative AP exams and 31 of 58 reference-negative PA exams. Blank and noise images also exceeded the threshold. The public prototype requires approved sample IDs. [Failure analysis](reports/failure-analysis/README.md)

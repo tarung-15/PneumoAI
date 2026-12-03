@@ -39,3 +39,7 @@ Across 256 held-out exams from 113 patients, VGG16 detected 74 of 77 annotated o
 ## Phase 11 explanations
 
 The most extreme validation scores within each confusion cell produced calibrated opacity scores of 0.00662 (true negative), 0.79602 (false positive), 0.00740 (false negative) and 0.86994 (true positive). Each recovered input matched the saved tensor and each explanation reproduced the ordinary logit. These examples were selected for illustration. [Grad-CAM guide](docs/gradcam.md)
+
+## Phase 12 failure analysis
+
+Border masking changed 10 of 125 validation decisions and equal-area center masking changed 30. VGG16 flagged all 30 reference-negative AP exams and 31 of 58 reference-negative PA exams. Blank and noise images also exceeded the threshold. The public prototype requires approved sample IDs. [Failure analysis](reports/failure-analysis/README.md)

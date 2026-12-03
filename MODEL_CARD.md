@@ -32,3 +32,7 @@ Across 256 held-out exams from 113 patients, VGG16 detected 74 of 77 annotated o
 ## Phase 11 explanations
 
 The frozen VGG16 supports class-specific Grad-CAM at block5_conv3. Numerical equivalence to ordinary inference was checked on four validation cases. Localization has no clinical validation. [Grad-CAM guide](docs/gradcam.md)
+
+## Phase 12 failure analysis
+
+Border masking changed 10 of 125 validation decisions and equal-area center masking changed 30. VGG16 flagged all 30 reference-negative AP exams and 31 of 58 reference-negative PA exams. Blank and noise images also exceeded the threshold. The public prototype requires approved sample IDs. [Failure analysis](reports/failure-analysis/README.md)

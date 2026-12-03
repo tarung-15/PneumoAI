@@ -19,9 +19,9 @@ PneumoAI predicts the RSNA radiographic lung-opacity annotation in patients unde
 |9 — Optimization|Eight VGG head-grid trials, two augmentation trials, bounded fine-tuning and an eight-epoch CNN continuation completed. Optimized VGG AP 0.710850/ROC-AUC 0.813882; continued CNN AP 0.605911/ROC-AUC 0.811425. Primary choice and artifact hashes frozen in reports/development/selection.json.|
 |10 | Frozen calibration and independent internal evaluation completed for three models. |
 |11 | Grad-CAM verified on four validation outcomes. See [the review guide](docs/gradcam.md). |
-|12 | Systematic failure and shortcut analysis pending. |
+|12 | Border masking changed 10 of 125 validation decisions and equal-area center masking changed 30. VGG16 flagged all 30 reference-negative AP exams and 31 of 58 reference-negative PA exams. Blank and noise images also exceeded the threshold. The public prototype requires approved sample IDs. [Failure analysis](reports/failure-analysis/README.md) |
 |13–20 — Application and release|Django/React implementation, full-stack checks, production containers, CI/CD, public deployment and final portfolio materials pending.|
 
 Across 256 held-out exams from 113 patients, VGG16 detected 74 of 77 annotated opacities and flagged 132 of 179 reference-negative exams. Sensitivity was 96.1%, specificity 26.3%, precision 35.9%, accuracy 47.3%, F1 0.523 and ROC-AUC 0.782. Only sensitivity met its point-estimate target. Its patient-bootstrap 95% interval was 87.8% to 100%. [Independent evaluation and comparison](reports/evaluation/README.md)
 
-All 19 tests passed after phase 11. Keras emitted 24 NumPy deprecation warnings during serialization. The hosted Colab notebook, external validation, sample approval and public deployment remain unverified.
+All 19 tests passed after phase 12. Keras emitted 24 NumPy deprecation warnings during serialization. The hosted Colab notebook, external validation, sample approval and public deployment remain unverified.
