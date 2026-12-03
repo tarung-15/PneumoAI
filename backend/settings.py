@@ -27,6 +27,13 @@ REST_FRAMEWORK = {
     "DEFAULT_THROTTLE_RATES": {"read": "120/min", "predict": "10/min"},
     "NUM_PROXIES": int(os.getenv("DJANGO_NUM_PROXIES", "0")),
 }
+# Enable only behind a TLS gateway that strips and replaces forwarded headers.
+if os.getenv("DJANGO_HTTPS_ONLY", "false").lower() == "true":
+    SECURE_SSL_REDIRECT = True
+    SECURE_HSTS_SECONDS = 31536000
+    if os.getenv("DJANGO_TRUST_PROXY_PROTO", "false").lower() == "true":
+        SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")
+
 SECURE_CONTENT_TYPE_NOSNIFF = True
 SECURE_REFERRER_POLICY = "no-referrer"
 # Suppress request-path and exception logging. Views emit fixed event names.
