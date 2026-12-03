@@ -1,0 +1,2 @@
+# Calibration is a frozen, byte-digested artifact across platforms.
+reports/evaluation/operating_points.json -text
