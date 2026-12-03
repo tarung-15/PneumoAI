@@ -20,7 +20,7 @@ jobs:
       - run: python scripts/check_advisories.py
       - run: docker build -t pneumoai:ci .
       - run: docker run --rm -e HOME=/tmp -e PYTHONPATH=/workspace -v "$PWD/tests:/workspace/tests:ro" -v "$PWD/research:/workspace/research:ro" pneumoai:ci python -m pytest -p no:cacheprovider -q tests
-      - uses: aquasecurity/trivy-action@0.33.1
+      - uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25 # v0.36.0
         with:
           image-ref: pneumoai:ci
           severity: CRITICAL
