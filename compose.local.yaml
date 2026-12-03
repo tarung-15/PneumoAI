@@ -1,0 +1,11 @@
+services:
+  api:
+    environment:
+      PNEUMOAI_SAMPLE_DIR: /local-samples
+    volumes:
+      - type: bind
+        source: ./artifacts/local-demo-samples
+        target: /local-samples
+        read_only: true
+        bind:
+          create_host_path: false

@@ -1,0 +1,40 @@
+name: Test and package
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci && npm audit && npm run build
+        working-directory: frontend
+      - uses: actions/upload-artifact@v4
+        with:
+          name: frontend-dist
+          path: frontend/dist
+      - run: python scripts/check_advisories.py
+      - run: docker build -t pneumoai:ci .
+      - run: docker run --rm -e HOME=/tmp -e PYTHONPATH=/workspace -v "$PWD/tests:/workspace/tests:ro" -v "$PWD/research:/workspace/research:ro" pneumoai:ci python -m pytest -p no:cacheprovider -q tests
+      - uses: aquasecurity/trivy-action@0.33.1
+        with:
+          image-ref: pneumoai:ci
+          severity: CRITICAL
+          ignore-unfixed: true
+          exit-code: '1'
+      - name: Publish versioned backend package
+        if: startsWith(github.ref, 'refs/tags/v') && github.event_name == 'push'
+        env:
+          TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          package="ghcr.io/${GITHUB_REPOSITORY,,}:$GITHUB_SHA"
+          echo "$TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
+          docker tag pneumoai:ci "$package"
+          docker push "$package"
+    permissions:
+      contents: read
+      packages: write

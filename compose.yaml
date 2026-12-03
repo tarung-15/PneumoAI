@@ -1,0 +1,28 @@
+services:
+  api:
+    build: .
+    environment:
+      DJANGO_SECRET_KEY: ${DJANGO_SECRET_KEY:?Set a local secret in the environment}
+      DJANGO_ALLOWED_HOSTS: localhost,127.0.0.1,api
+    volumes:
+      - type: bind
+        source: ./artifacts/vgg-search-v1/best.keras
+        target: /model/best.keras
+        read_only: true
+        bind:
+          create_host_path: false
+    read_only: true
+    tmpfs:
+      - /tmp:size=128m
+    security_opt:
+      - no-new-privileges:true
+    cap_drop: [ALL]
+    ports:
+      - "127.0.0.1:8000:8000"
+  web:
+    build: ./frontend
+    ports:
+      - "127.0.0.1:8080:8080"
+    depends_on:
+      api:
+        condition: service_healthy
