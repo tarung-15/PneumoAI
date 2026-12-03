@@ -24,7 +24,9 @@ PneumoAI predicts the RSNA radiographic lung-opacity annotation in patients unde
 |14 | Eight responsive React views implemented and production build verified. |
 |15 | The eight-view React workspace builds with Vite and Bootstrap. A headless Edge check exercised desktop navigation and a 390-pixel mobile layout, the empty catalog, and gallery-to-prediction navigation with a temporary private fixture. The real Django/VGG16 response matched the displayed saved validation score to four decimal places. Original, heatmap and overlay rendered at 224 by 224. [Workspace guide](docs/frontend.md) |
 |16 | All 33 tests passed. The release checks cover sample approval, metadata removal, error-log privacy, recovery, CORS and simulated HTTPS. PyPI returned no active advisories for 65 distinct pins across the two Python locks. npm audit and pip check passed. [Release verification](docs/release-verification.md) |
-|17-20 | Production containers and CI/CD, public deployment, final documentation and interview preparation pending. |
+|17 | Both Docker images built. The Linux backend passed all 33 tests. The loopback Compose stack served all five endpoints and four private validation predictions with decodable 224 by 224 PNG panels. Observed model and Grad-CAM times were 516 to 716 ms for those four requests. This is a functional check on the local CPU. GitHub Actions verification and tag-gated package publication are configured. |
+|18 | Public deployment deferred for owner review of the local demo. |
+|19-20 | Local setup and troubleshooting, research documentation and interview materials are available. See [local guide](docs/local-demo.md) and [interview guide](docs/interview.md). |
 
 Across 256 held-out exams from 113 patients, VGG16 detected 74 of 77 annotated opacities and flagged 132 of 179 reference-negative exams. Sensitivity was 96.1%, specificity 26.3%, precision 35.9%, accuracy 47.3%, F1 0.523 and ROC-AUC 0.782. Only sensitivity met its point-estimate target. Its patient-bootstrap 95% interval was 87.8% to 100%. [Independent evaluation and comparison](reports/evaluation/README.md)
 

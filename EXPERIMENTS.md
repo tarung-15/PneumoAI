@@ -1,6 +1,6 @@
 # Experimental protocol and ledger
 
-No runs yet. Each row will record run ID, commit, archive/split hashes, environment, seeds, transforms, hyperparameters, hardware, duration, validation metrics, artifacts and failure notes.
+This chronological ledger records the planned protocol and later executed runs. Run records cover run ID, commit, archive/split hashes, environment, seeds, transforms, hyperparameters, hardware, duration, validation metrics, artifacts and failure notes.
 
 1. Predeclare grouped fit/tuning/calibration partitions within development data. Reserve calibration groups for threshold and calibrator after hyperparameter selection. Ensure enough independent positive and negative groups in each partition or revise the protocol before training. Tune within fit/tuning groups. Compute class weights from each fitting partition only. Log seeds and repeat finalists across seeds.
 2. Shared aspect-preserving resize and pad to 224×224; log interpolation and padding. Test that border patterns carry no dominant shortcut. Apply small rotations/translations and modest contrast changes only during training after split, visually inspect and compare against no augmentation. Preserve anatomy and laterality. HOG on grayscale with block normalization → Random Forest. Tune depth, minimum leaf size and feature fraction by bounded grouped search. Scaling tree inputs offers little benefit.

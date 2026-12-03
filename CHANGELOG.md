@@ -43,3 +43,7 @@ The eight-view React workspace builds with Vite and Bootstrap. A headless Edge c
 ## Phase 16 release checks
 
 All 33 tests passed. The release checks cover sample approval, metadata removal, error-log privacy, recovery, CORS and simulated HTTPS. PyPI returned no active advisories for 65 distinct pins across the two Python locks. npm audit and pip check passed. [Release verification](docs/release-verification.md)
+
+## Local container release
+
+Both Docker images built. The Linux backend passed all 33 tests. The loopback Compose stack served all five endpoints and four private validation predictions with decodable 224 by 224 PNG panels. Observed model and Grad-CAM times were 516 to 716 ms for those four requests. This is a functional check on the local CPU. [Local demo guide](docs/local-demo.md)

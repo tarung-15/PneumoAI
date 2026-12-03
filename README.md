@@ -1,10 +1,18 @@
 # PneumoAI
 
-An educational research project comparing classifiers on pediatric frontal RSNA chest radiographs. The target is annotated lung opacity compatible with possible pneumonia. Normal and other abnormal exams without annotated opacity form the negative class. The proposed public service accepts curated sample identifiers only. A model score describes the model output. It cannot diagnose disease, recommend treatment or support decisions about an individual.
+An educational research project comparing classifiers on pediatric frontal RSNA chest radiographs. The target is annotated lung opacity compatible with possible pneumonia. Normal and other abnormal exams without annotated opacity form the negative class. The API accepts curated sample identifiers only. A model score describes the model output. It cannot diagnose disease, recommend treatment or support decisions about an individual.
 
 Start with [the project plan](PROJECT_PLAN.md), [architecture and verification contract](ARCHITECTURE.md), [dataset card](DATASET_CARD.md), [experiment protocol](EXPERIMENTS.md), [model card](MODEL_CARD.md) and [current status](PROJECT_STATUS.md). Local training and independent internal evaluation are complete. The public application is pending.
 
 ## Working locally
+
+On the prepared Windows workstation, start Docker Desktop and run the local demonstration from the repository root.
+
+~~~powershell
+.\scripts\start-local.ps1
+~~~
+
+Open [the local sample gallery](http://127.0.0.1:8080/#gallery) to try four private validation examples. [Local walkthrough](docs/local-demo.md) ? [Interview guide](docs/interview.md)
 
 See [environment setup](docs/environment.md) for the Python 3.11, React and Linux CPU workflows. The transfer-learning candidate is ImageNet VGG16 with a pooled binary classification head. Follow the milestone evidence in PROJECT_STATUS.md.
 
@@ -37,3 +45,7 @@ The eight-view React workspace builds with Vite and Bootstrap. A headless Edge c
 ## Phase 16 release checks
 
 All 33 tests passed. The release checks cover sample approval, metadata removal, error-log privacy, recovery, CORS and simulated HTTPS. PyPI returned no active advisories for 65 distinct pins across the two Python locks. npm audit and pip check passed. [Release verification](docs/release-verification.md)
+
+## Local container release
+
+Both Docker images built. The Linux backend passed all 33 tests. The loopback Compose stack served all five endpoints and four private validation predictions with decodable 224 by 224 PNG panels. Observed model and Grad-CAM times were 516 to 716 ms for those four requests. This is a functional check on the local CPU. [Local demo guide](docs/local-demo.md)
