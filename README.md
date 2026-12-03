@@ -29,3 +29,7 @@ Border masking changed 10 of 125 validation decisions and equal-area center mask
 ## Phase 13 backend
 
 The five Django REST endpoints passed a loopback HTTP check with the frozen VGG16 checkpoint and a temporary private validation sample. The returned calibrated score matched the saved prediction and all three PNG panels decoded. The public catalog has zero approved samples. [API setup and verification](docs/api.md)
+
+## React workspace and local integration
+
+The eight-view React workspace builds with Vite and Bootstrap. A headless Edge check exercised desktop navigation and a 390-pixel mobile layout, the empty catalog, and gallery-to-prediction navigation with a temporary private fixture. The real Django/VGG16 response matched the displayed saved validation score to four decimal places. Original, heatmap and overlay rendered at 224 by 224. [Workspace guide](docs/frontend.md)
