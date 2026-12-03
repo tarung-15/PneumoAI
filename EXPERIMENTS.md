@@ -35,3 +35,7 @@ Phase 10 implementation verification: shared HOG transform reproduced all 125 sa
 ## Phase 10 evaluation
 
 Across 256 held-out exams from 113 patients, VGG16 detected 74 of 77 annotated opacities and flagged 132 of 179 reference-negative exams. Sensitivity was 96.1%, specificity 26.3%, precision 35.9%, accuracy 47.3%, F1 0.523 and ROC-AUC 0.782. Only sensitivity met its point-estimate target. Its patient-bootstrap 95% interval was 87.8% to 100%. The calibration-selected threshold and validation-selected model remain frozen. Future model changes require fresh independent evaluation. [Independent evaluation and comparison](reports/evaluation/README.md)
+
+## Phase 11 explanations
+
+The most extreme validation scores within each confusion cell produced calibrated opacity scores of 0.00662 (true negative), 0.79602 (false positive), 0.00740 (false negative) and 0.86994 (true positive). Each recovered input matched the saved tensor and each explanation reproduced the ordinary logit. These examples were selected for illustration. [Grad-CAM guide](docs/gradcam.md)

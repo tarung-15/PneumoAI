@@ -23,3 +23,7 @@ Completed the bounded VGG search, augmentation comparison and CNN continuation. 
 ## Phase 10 evaluation
 
 Verified the frozen internal evaluation and published aggregate comparison tables and plots. [Independent evaluation and comparison](reports/evaluation/README.md)
+
+## Phase 11 explanations
+
+Added VGG16 Grad-CAM, verification tests and a private validation-panel generator. [Grad-CAM guide](docs/gradcam.md)

@@ -17,3 +17,7 @@ See [environment setup](docs/environment.md) for the Python 3.11, React and Linu
 The custom CNN and VGG16 have completed initial training. [Actual comparison results](reports/development/README.md) include the Random Forest baseline and limitations. [Training guide](docs/deep_training.md) explains tensor dimensions, mathematics and run commands.
 
 Across 256 held-out exams from 113 patients, VGG16 detected 74 of 77 annotated opacities and flagged 132 of 179 reference-negative exams. Sensitivity was 96.1%, specificity 26.3%, precision 35.9%, accuracy 47.3%, F1 0.523 and ROC-AUC 0.782. Only sensitivity met its point-estimate target. Its patient-bootstrap 95% interval was 87.8% to 100%. [Independent evaluation and comparison](reports/evaluation/README.md)
+
+## Phase 11 explanations
+
+Private validation examples now pair the original X-ray with class-specific Grad-CAM and an overlay. [Grad-CAM guide](docs/gradcam.md)

@@ -28,3 +28,7 @@ Development selection is frozen with optimized VGG16 as the primary model. Fores
 ## Independent internal evaluation
 
 Across 256 held-out exams from 113 patients, VGG16 detected 74 of 77 annotated opacities and flagged 132 of 179 reference-negative exams. Sensitivity was 96.1%, specificity 26.3%, precision 35.9%, accuracy 47.3%, F1 0.523 and ROC-AUC 0.782. Only sensitivity met its point-estimate target. Its patient-bootstrap 95% interval was 87.8% to 100%. The calibration threshold of 0.0864976 prioritized sensitivity on 128 separate calibration exams. Frequent false positives limit the educational demonstration. Warm CPU inference took 520 ms median and 578 ms at the 95th percentile, excluding decoding and HTTP. External performance is unknown. [Independent evaluation and comparison](reports/evaluation/README.md)
+
+## Phase 11 explanations
+
+The frozen VGG16 supports class-specific Grad-CAM at block5_conv3. Numerical equivalence to ordinary inference was checked on four validation cases. Localization has no clinical validation. [Grad-CAM guide](docs/gradcam.md)
