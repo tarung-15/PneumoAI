@@ -1,0 +1,118 @@
+{
+  "info": {
+    "name": "PneumoAI research API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://127.0.0.1:8000"
+    },
+    {
+      "key": "sampleId",
+      "value": "unapproved"
+    }
+  ],
+  "item": [
+    {
+      "name": "health",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/health/"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Endpoint available\", () => pm.response.to.have.status(200));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "metrics",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/metrics/"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Endpoint available\", () => pm.response.to.have.status(200));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "model-info",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/model-info/"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Endpoint available\", () => pm.response.to.have.status(200));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "samples",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/samples/"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Endpoint available\", () => pm.response.to.have.status(200));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "predict",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/predict/",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"sample_id\":\"{{sampleId}}\"}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Catalog outcome\", () => pm.response.to.have.status(pm.collectionVariables.get(\"sampleId\") === \"unapproved\" ? 404 : 200));"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}
