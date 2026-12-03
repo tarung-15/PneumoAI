@@ -19,3 +19,7 @@ Implemented and trained the custom CNN, verified gradients and serialization, an
 Completed VGG16 feature extraction and block5 fine-tuning, verified cached-path and whole-model parity, and published the measured development comparison. Eight tests passed.
 
 Completed the bounded VGG search, augmentation comparison and CNN continuation. Froze the primary and benchmark models before calibration. Added training population charts and documented younger-child underrepresentation.
+
+## Phase 10 evaluation
+
+Verified the frozen internal evaluation and published aggregate comparison tables and plots. [Independent evaluation and comparison](reports/evaluation/README.md)

@@ -2,7 +2,7 @@
 
 An educational research project comparing classifiers on pediatric frontal RSNA chest radiographs. The target is annotated lung opacity compatible with possible pneumonia. Normal and other abnormal exams without annotated opacity form the negative class. The proposed public service accepts curated sample identifiers only. A model score describes the model output. It cannot diagnose disease, recommend treatment or support decisions about an individual.
 
-Start with [the project plan](PROJECT_PLAN.md), [architecture and verification contract](ARCHITECTURE.md), [dataset card](DATASET_CARD.md), [experiment protocol](EXPERIMENTS.md), [model card](MODEL_CARD.md) and [current status](PROJECT_STATUS.md). Local baseline training has begun. Public model artifacts and the application await independent evaluation.
+Start with [the project plan](PROJECT_PLAN.md), [architecture and verification contract](ARCHITECTURE.md), [dataset card](DATASET_CARD.md), [experiment protocol](EXPERIMENTS.md), [model card](MODEL_CARD.md) and [current status](PROJECT_STATUS.md). Local training and independent internal evaluation are complete. The public application is pending.
 
 ## Working locally
 
@@ -10,8 +10,10 @@ See [environment setup](docs/environment.md) for the Python 3.11, React and Linu
 
 ## Implemented milestones
 
-[Environment setup](docs/environment.md) � [Worked CNN and gradient example](docs/fundamentals.md) � [Measured dataset audit](docs/dataset-audit.md) � [Colab audit notebook](notebooks/dataset_audit.ipynb) � [Preprocessing and split requirements](docs/partitioning.md). Patient-linked research training and public app deployment are pending.
+[Environment setup](docs/environment.md) � [Worked CNN and gradient example](docs/fundamentals.md) � [Measured dataset audit](docs/dataset-audit.md) � [Colab audit notebook](notebooks/dataset_audit.ipynb) � [Preprocessing and split requirements](docs/partitioning.md). 
 
 ## Measured development experiments
 
-The custom CNN and VGG16 have completed initial training. [Actual comparison results](reports/development/README.md) include the Random Forest baseline and limitations. [Training guide](docs/deep_training.md) explains tensor dimensions, mathematics and run commands. The test set and final operating point remain reserved.
+The custom CNN and VGG16 have completed initial training. [Actual comparison results](reports/development/README.md) include the Random Forest baseline and limitations. [Training guide](docs/deep_training.md) explains tensor dimensions, mathematics and run commands.
+
+Across 256 held-out exams from 113 patients, VGG16 detected 74 of 77 annotated opacities and flagged 132 of 179 reference-negative exams. Sensitivity was 96.1%, specificity 26.3%, precision 35.9%, accuracy 47.3%, F1 0.523 and ROC-AUC 0.782. Only sensitivity met its point-estimate target. Its patient-bootstrap 95% interval was 87.8% to 100%. [Independent evaluation and comparison](reports/evaluation/README.md)

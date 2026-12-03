@@ -59,3 +59,7 @@ Reproduce from the repository root after saving the official mapping locally:
 Training-only metadata inspection found 767 images comprising 273 Normal, 262 No Lung Opacity / Not Normal and 232 Lung Opacity. Ages 1–5 contribute 48 images, ages 6–11 contribute 296 and ages 12–17 contribute 423. Acquisition view is AP for 429 and PA for 338. These are image counts and correlated serial examinations can contribute more than once per child. No reserved partition was read by this demographic inspection. Limited younger-child coverage constrains generalization claims.
 
 [Training distribution](reports/development/training_distribution.png) · [Aggregate metadata](reports/development/training_demographics.json)
+
+## Phase 10 evaluation
+
+The reserved RSNA test partition was used for the frozen evaluation. It contains 77 annotated opacity exams and 179 reference-negative exams among 113 patients. This cohort is now an evaluated holdout. [Independent evaluation and comparison](reports/evaluation/README.md)

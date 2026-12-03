@@ -1,0 +1,110 @@
+{
+  "forest-v1": {
+    "artifact_sha256": "19928063980acc93745f71f631dd3c33503b458a32e76828ba60b75fdb90d278",
+    "calibration": {
+      "method": "logistic_sigmoid",
+      "slope": 1.6144967577508225,
+      "intercept": -0.19102835897340628,
+      "C": 1.0
+    },
+    "threshold": 0.1091356242402589,
+    "apparent_calibration_metrics": {
+      "accuracy": 0.5078125,
+      "precision": 0.38,
+      "recall": 0.9743589743589743,
+      "specificity": 0.30337078651685395,
+      "f1": 0.5467625899280576,
+      "false_positive_rate": 0.6966292134831461,
+      "false_negative_rate": 0.02564102564102564,
+      "roc_auc": 0.7919907807548258,
+      "average_precision": 0.6579292405077715,
+      "pr_auc_trapezoidal": 0.6521573290479942,
+      "log_loss": 0.49440340395208554,
+      "brier": 0.16443605866359906,
+      "tn": 27,
+      "fp": 62,
+      "fn": 1,
+      "tp": 38
+    },
+    "calibration_images": 128,
+    "calibration_patients": 54,
+    "latency": {
+      "warm_single_image_calls": 100,
+      "median_ms": 157.8492500120774,
+      "p95_ms": 179.65486000757664,
+      "scope": "resident grayscale tensor, feature/input adaptation and model; excludes HTTP and decoding"
+    }
+  },
+  "cnn-continued-v1": {
+    "artifact_sha256": "e393d584527d524924be6db851a653923865eb49dcaa06c2067885b9eb2201d2",
+    "calibration": {
+      "method": "logistic_sigmoid",
+      "slope": 1.2990057482375703,
+      "intercept": -0.4304728452596901,
+      "C": 1.0
+    },
+    "threshold": 0.09600763444014024,
+    "apparent_calibration_metrics": {
+      "accuracy": 0.4921875,
+      "precision": 0.37254901960784315,
+      "recall": 0.9743589743589743,
+      "specificity": 0.2808988764044944,
+      "f1": 0.5390070921985816,
+      "false_positive_rate": 0.7191011235955056,
+      "false_negative_rate": 0.02564102564102564,
+      "roc_auc": 0.8009219245174302,
+      "average_precision": 0.6431877182441585,
+      "pr_auc_trapezoidal": 0.6371473048053888,
+      "log_loss": 0.4858956625224883,
+      "brier": 0.15998229909980088,
+      "tn": 25,
+      "fp": 64,
+      "fn": 1,
+      "tp": 38
+    },
+    "calibration_images": 128,
+    "calibration_patients": 54,
+    "latency": {
+      "warm_single_image_calls": 100,
+      "median_ms": 57.31815000763163,
+      "p95_ms": 70.81197497318499,
+      "scope": "resident grayscale tensor, feature/input adaptation and model; excludes HTTP and decoding"
+    }
+  },
+  "vgg-search-v1": {
+    "artifact_sha256": "3a59a9f969bbe5926192e9f9be4f5bc0a4adf7d5f45ec086568ccf2dcb51740e",
+    "calibration": {
+      "method": "logistic_sigmoid",
+      "slope": 0.7226999660205788,
+      "intercept": 0.11932558234943506,
+      "C": 1.0
+    },
+    "threshold": 0.08649760627838238,
+    "apparent_calibration_metrics": {
+      "accuracy": 0.4453125,
+      "precision": 0.35185185185185186,
+      "recall": 0.9743589743589743,
+      "specificity": 0.21348314606741572,
+      "f1": 0.5170068027210885,
+      "false_positive_rate": 0.7865168539325843,
+      "false_negative_rate": 0.02564102564102564,
+      "roc_auc": 0.7870930567559781,
+      "average_precision": 0.6570144426018787,
+      "pr_auc_trapezoidal": 0.6514395826552926,
+      "log_loss": 0.49073211046999354,
+      "brier": 0.16145536912993907,
+      "tn": 19,
+      "fp": 70,
+      "fn": 1,
+      "tp": 38
+    },
+    "calibration_images": 128,
+    "calibration_patients": 54,
+    "latency": {
+      "warm_single_image_calls": 100,
+      "median_ms": 520.2816000091843,
+      "p95_ms": 578.2671050343197,
+      "scope": "resident grayscale tensor, feature/input adaptation and model; excludes HTTP and decoding"
+    }
+  }
+}
